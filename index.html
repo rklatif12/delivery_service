@@ -197,7 +197,7 @@
     </div>
   </div>
 
-  <canvas id="receiptCanvas" width="860" height="620" style="display:none;"></canvas>
+  <canvas id="receiptCanvas" width="900" height="620" style="display:none;"></canvas>
 
   <script>
     const DEFAULT_VILLAGES = [
@@ -455,37 +455,45 @@
       const o = currentOrders.find(function(x) { return x.orderId === orderId; });
       if (!o) return;
 
-      const parsedItems = String(o.items || "")
-        .split(",")
-        .map(function(p) { return p.trim(); })
-        .filter(Boolean)
-        .map(function(part, idx) {
-          const dashIdx = part.lastIndexOf(" - ");
-          let name = part, qty = "-", unit = "-";
-          if (dashIdx !== -1) {
-            name = part.slice(0, dashIdx).trim() || "পণ্য";
-            const rest = part.slice(dashIdx + 3).trim().split(/\s+/);
-            qty = rest[0] || "-";
-            unit = rest.slice(1).join(" ") || "-";
-          }
-          return { no: idx + 1, name: name, qty: qty, unit: unit };
-        });
+      const rawItems = Array.isArray(o.items)
+        ? o.items
+        : String(o.items || "")
+            .split(/,|;|\n/)
+            .map(function(s) { return s.trim(); })
+            .filter(Boolean);
 
-      const rowHeight = 42, tableTop = 365, tableHeaderH = 44;
-      const rowsToDraw = parsedItems.length ? parsedItems : [{ no: 1, name: o.items || "-", qty: "-", unit: "-" }];
+      const rows = rawItems.length
+        ? rawItems.map(function(line, i) {
+            const clean = String(line).trim();
+            const m = clean.match(/^(.*?)\s*[-–—:]\s*([0-9.]+)\s*(.*)$/);
+            if (m) {
+              return {
+                no: i + 1,
+                name: m[1].trim() || "পণ্য",
+                qty: m[2].trim() || "-",
+                unit: m[3].trim() || "-"
+              };
+            }
+            return { no: i + 1, name: clean, qty: "-", unit: "-" };
+          })
+        : [{ no: 1, name: "কোনো পণ্য নেই", qty: "-", unit: "-" }];
+
+      const rowH = 44;
+      const headerTop = 350;
+      const headerH = 44;
       const canvas = document.getElementById("receiptCanvas");
-      canvas.width = 860;
-      canvas.height = tableTop + tableHeaderH + rowsToDraw.length * rowHeight + 110;
+      canvas.width = 900;
+      canvas.height = headerTop + headerH + rows.length * rowH + 110;
 
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = "#07140e";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = "#0b3b28";
-      ctx.fillRect(24, 24, canvas.width - 48, 78);
+      ctx.fillRect(24, 24, canvas.width - 48, 76);
       ctx.strokeStyle = "#eab308";
       ctx.lineWidth = 2;
-      ctx.strokeRect(24, 24, canvas.width - 48, 78);
+      ctx.strokeRect(24, 24, canvas.width - 48, 76);
 
       ctx.fillStyle = "#fef08a";
       ctx.font = "bold 28px sans-serif";
@@ -493,53 +501,66 @@
 
       ctx.fillStyle = "#e8f5ee";
       ctx.font = "20px sans-serif";
-      ctx.fillText("অর্ডার ID: " + (o.orderId || "-"), 36, 142);
-      ctx.fillText("তারিখ/সময়: " + (o.timestamp || "-"), 36, 178);
-      ctx.fillText("কাস্টমার: " + (o.customerName || "-") + " | ফোন: " + (o.phone || "-"), 36, 214);
-      ctx.fillText("গ্রাম: " + (o.village || "-") + " | চার্জ: " + (o.totalFee ?? 0) + " টাকা", 36, 250);
-      ctx.fillText("ঠিকানা: " + (o.address || "-"), 36, 286);
-      if (o.gps) { ctx.fillStyle = "#86efac"; ctx.fillText("GPS: " + o.gps, 36, 322); }
+      ctx.fillText("অর্ডার ID: " + (o.orderId || "-"), 36, 138);
+      ctx.fillText("সময়: " + (o.timestamp || "-"), 36, 174);
+      ctx.fillText("কাস্টমার: " + (o.customerName || "-") + " | ফোন: " + (o.phone || "-"), 36, 210);
+      ctx.fillText("গ্রাম: " + (o.village || "-") + " | চার্জ: " + (o.totalFee ?? 0) + " টাকা", 36, 246);
+      ctx.fillText("ঠিকানা: " + (o.address || "-"), 36, 282);
+      if (o.gps) {
+        ctx.fillStyle = "#86efac";
+        ctx.fillText("GPS: " + o.gps, 36, 318);
+      }
 
-      const x0 = 36, colW = [64, 414, 130, 170];
-      const totalW = colW.reduce(function(a, b) { return a + b; }, 0);
-      ctx.fillStyle = "#113827";
-      ctx.fillRect(x0, tableTop, totalW, tableHeaderH);
+      const x0 = 36;
+      const cols = [
+        { title: "#", w: 68 },
+        { title: "পণ্যের নাম", w: 480 },
+        { title: "পরিমাণ", w: 130 },
+        { title: "একক", w: 150 }
+      ];
+      const tableW = cols.reduce(function(sum, c) { return sum + c.w; }, 0);
 
-      const headers = ["#", "পণ্যের নাম", "পরিমাণ", "একক"];
-      ctx.fillStyle = "#fef08a";
-      ctx.font = "bold 19px sans-serif";
       let cx = x0;
-      headers.forEach(function(h, i) {
-        ctx.strokeStyle = "#2f6f4e"; ctx.lineWidth = 1.5;
-        ctx.strokeRect(cx, tableTop, colW[i], tableHeaderH);
-        ctx.fillText(h, cx + 12, tableTop + 29);
-        cx += colW[i];
+      ctx.font = "bold 19px sans-serif";
+      cols.forEach(function(col) {
+        ctx.fillStyle = "#113827";
+        ctx.fillRect(cx, headerTop, col.w, headerH);
+        ctx.strokeStyle = "#2f6f4e";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx, headerTop, col.w, headerH);
+        ctx.fillStyle = "#fef08a";
+        ctx.fillText(col.title, cx + 12, headerTop + 29);
+        cx += col.w;
       });
 
       ctx.font = "19px sans-serif";
-      rowsToDraw.forEach(function(item, idx) {
-        const ry = tableTop + tableHeaderH + idx * rowHeight;
-        ctx.fillStyle = idx % 2 === 0 ? "#0a1d14" : "#06120c";
-        ctx.fillRect(x0, ry, totalW, rowHeight);
-        const vals = [String(item.no), item.name, String(item.qty), item.unit];
+      rows.forEach(function(r, idx) {
+        const ry = headerTop + headerH + idx * rowH;
+        const vals = [String(r.no), r.name, String(r.qty), r.unit];
         let x = x0;
-        vals.forEach(function(val, i) {
-          ctx.strokeStyle = "#1f4d36"; ctx.lineWidth = 1;
-          ctx.strokeRect(x, ry, colW[i], rowHeight);
+        cols.forEach(function(col, i) {
+          ctx.fillStyle = idx % 2 === 0 ? "#0a1d14" : "#06120c";
+          ctx.fillRect(x, ry, col.w, rowH);
+          ctx.strokeStyle = "#1f4d36";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x, ry, col.w, rowH);
+
           ctx.fillStyle = i === 0 ? "#fef08a" : "#e8f5ee";
-          ctx.fillText(String(val).slice(0, i === 1 ? 34 : 14), x + 12, ry + 28);
-          x += colW[i];
+          const text = String(vals[i] || "");
+          ctx.fillText(text, x + 12, ry + 29, col.w - 24);
+          x += col.w;
         });
       });
 
+      const footY = headerTop + headerH + rows.length * rowH + 48;
       ctx.fillStyle = "#fde68a";
       ctx.font = "bold 20px sans-serif";
-      ctx.fillText("নীতিমালা: " + (o.paymentPolicy || "কোনো বাকি হবে না"), 36, tableTop + tableHeaderH + rowsToDraw.length * rowHeight + 46);
+      ctx.fillText("নীতিমালা: " + (o.paymentPolicy || "কোনো বাকি হবে না"), 36, footY);
 
-      const link = document.createElement("a");
-      link.download = (o.orderId || "receipt") + ".png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
+      const a = document.createElement("a");
+      a.download = (o.orderId || "receipt") + ".png";
+      a.href = canvas.toDataURL("image/png");
+      a.click();
     };
 
     window.deleteOrder = async function(orderId) {
