@@ -14,11 +14,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
       line-height: 1.5;
     }
-    .wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px; }
     .topbar {
       background: linear-gradient(135deg, #0b3b28, #102a1f);
       border: 2px solid #eab308;
@@ -31,267 +27,73 @@
       align-items: center;
       gap: 12px;
     }
-    .topbar h1 {
-      margin: 0 0 4px;
-      font-size: 1.5rem;
-      color: #ffffff;
+    .topbar h1 { margin: 0 0 4px; font-size: 1.5rem; color: #ffffff; }
+    .topbar p { margin: 0; color: #bbf7d0; font-size: 0.95rem; }
+    .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .btn-top-call, .btn-top-wa {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      padding: 9px 15px; border-radius: 999px; font-weight: 800; font-size: 0.92rem;
     }
-    .topbar p {
-      margin: 0;
-      color: #bbf7d0;
-      font-size: 0.95rem;
-    }
-    .topbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .btn-top-call,
-    .btn-top-wa {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-    .btn-top-call {
-      background-color: #14532d;
-      border: 1.5px solid #4ade80;
-      color: #dcfce7;
-    }
-    .btn-top-wa {
-      background-color: #0f766e;
-      border: 1.5px solid #5eead4;
-      color: #f0fdfa;
-    }
-    .btn-top-call:hover,
-    .btn-top-wa:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
-    }
+    .btn-top-call { background-color: #14532d; border: 1.5px solid #4ade80; color: #dcfce7; }
+    .btn-top-wa { background-color: #0f766e; border: 1.5px solid #5eead4; color: #f0fdfa; }
     .policy-banner {
-      background-color: #2a120a;
-      border: 2px solid #f59e0b;
-      color: #fde68a;
-      padding: 12px 16px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 1.02rem;
-      margin-bottom: 16px;
+      background-color: #2a120a; border: 2px solid #f59e0b; color: #fde68a;
+      padding: 12px 16px; border-radius: 12px; text-align: center;
+      font-weight: 800; font-size: 1.02rem; margin-bottom: 16px;
     }
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 16px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    .main-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .main-grid { grid-template-columns: 1fr; } }
     .panel {
-      background-color: #0d2219;
-      border: 2px solid #22543d;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      background-color: #0d2219; border: 2px solid #22543d;
+      border-radius: 16px; padding: 18px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
     .panel h2 {
-      margin: 0 0 14px;
-      font-size: 1.18rem;
-      color: #4ade80;
-      border-bottom: 1px solid #1f4d36;
-      padding-bottom: 8px;
+      margin: 0 0 14px; font-size: 1.18rem; color: #4ade80;
+      border-bottom: 1px solid #1f4d36; padding-bottom: 8px;
     }
     .field { margin-bottom: 12px; }
-    label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: #d1fae5;
-      margin-bottom: 6px;
-    }
+    label { display: block; font-weight: 700; font-size: 0.92rem; color: #d1fae5; margin-bottom: 6px; }
     input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid #2f6f4e;
-      background-color: #06120c;
-      color: #f0fdf4;
-      font-size: 0.98rem;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: #facc15;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid #2f6f4e; background-color: #06120c; color: #f0fdf4; font-size: 0.98rem;
     }
     .village-summary {
-      background-color: #082d1d;
-      border: 2px solid #22c55e;
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
+      background-color: #082d1d; border: 2px solid #22c55e; border-radius: 12px;
+      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
     }
-    .village-bold {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #fef08a;
-    }
-    .fee-pill {
-      background-color: #16a34a;
-      color: #ffffff;
-      font-weight: 900;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 1rem;
-    }
-    .gps-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-    .gps-status {
-      font-size: 0.88rem;
-      color: #86efac;
-      font-weight: 700;
-    }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      color: #fef08a;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
+    .village-bold { font-size: 1.1rem; font-weight: 900; color: #fef08a; }
+    .fee-pill { background-color: #16a34a; color: #ffffff; font-weight: 900; padding: 5px 12px; border-radius: 999px; }
+    .gps-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .gps-status { font-size: 0.88rem; color: #86efac; font-weight: 700; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #fef08a; margin-bottom: 12px; cursor: pointer; }
     .check-row input { width: auto; transform: scale(1.2); }
-    .hint {
-      font-size: 0.85rem;
-      color: #a7f3d0;
-      margin-top: 6px;
-    }
-    .items-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      border: 1.5px solid #22543d;
-      border-radius: 12px;
-      background-color: #06120c;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 520px;
-    }
-    th, td {
-      border-bottom: 1px solid #183a2a;
-      padding: 8px;
-      text-align: left;
-      font-size: 0.92rem;
-    }
-    th {
-      background-color: #113827;
-      color: #fef08a;
-      font-weight: 800;
-    }
-    td input, td select {
-      padding: 7px 9px;
-      font-size: 0.92rem;
-    }
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-weight: 800;
-      font-size: 1rem;
-      cursor: pointer;
-      color: #ffffff;
-    }
-    .btn-add {
-      background-color: #16a34a;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-    }
-    .btn-clear {
-      background-color: #374151;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-    }
-    .btn-gps {
-      background-color: #15803d;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-    }
-    .btn-del {
-      background-color: #ea580c;
-      padding: 6px 10px;
-      font-size: 0.85rem;
-      border-radius: 8px;
-    }
-    .actions {
-      margin-top: 20px;
-    }
+    .hint { font-size: 0.85rem; color: #a7f3d0; margin-top: 6px; }
+    .items-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .table-wrap { overflow-x: auto; border: 1.5px solid #22543d; border-radius: 12px; background-color: #06120c; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; }
+    th, td { border-bottom: 1px solid #183a2a; padding: 8px; text-align: left; font-size: 0.92rem; }
+    th { background-color: #113827; color: #fef08a; font-weight: 800; }
+    td input, td select { padding: 7px 9px; font-size: 0.92rem; }
+    button { border: 0; border-radius: 12px; padding: 13px 16px; font-weight: 800; font-size: 1rem; cursor: pointer; color: #ffffff; }
+    .btn-add { background-color: #16a34a; padding: 8px 14px; font-size: 0.9rem; }
+    .btn-clear { background-color: #374151; padding: 8px 14px; font-size: 0.9rem; }
+    .btn-gps { background-color: #15803d; padding: 8px 14px; font-size: 0.9rem; }
+    .btn-del { background-color: #ea580c; padding: 6px 10px; font-size: 0.85rem; border-radius: 8px; }
+    .actions { margin-top: 20px; }
     .btn-submit {
-      width: 100%;
-      min-height: 60px;
-      padding: 18px 28px;
-      font-size: 1.18rem;
-      letter-spacing: 0.4px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      border: 2px solid #86efac;
-      box-shadow: 0 6px 0 #0b3b28, 0 12px 24px rgba(22, 163, 74, 0.35);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      width: 100%; min-height: 60px; padding: 18px 28px; font-size: 1.18rem;
+      border-radius: 16px; background: linear-gradient(135deg, #16a34a, #15803d); border: 2px solid #86efac;
     }
-    .btn-submit:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #0b3b28, 0 6px 12px rgba(22, 163, 74, 0.25);
-    }
-    .status-msg {
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      display: none;
-      font-weight: 700;
-    }
+    .status-msg { margin-top: 14px; padding: 12px 14px; border-radius: 12px; display: none; font-weight: 700; }
     .status-msg.ok { display: block; background-color: #064e3b; color: #a7f3d0; border: 1.5px solid #34d399; }
     .status-msg.err { display: block; background-color: #450a0a; color: #fecaca; border: 1.5px solid #f87171; }
     .admin-panel { display: none; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn { background-color: #1f2937; color: #e5e7eb; padding: 9px 14px; font-size: 0.92rem; }
     .tab-btn.active { background-color: #16a34a; color: #ffffff; }
-    .order-card {
-      background-color: #06120c;
-      border: 1.5px solid #2f6f4e;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .order-top {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-weight: 800;
-      color: #fef08a;
-    }
+    .order-card { background-color: #06120c; border: 1.5px solid #2f6f4e; border-radius: 12px; padding: 14px; margin-bottom: 10px; }
+    .order-top { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-weight: 800; color: #fef08a; }
     .muted { color: #a7f3d0; font-size: 0.88rem; }
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -311,53 +113,27 @@
       </div>
     </div>
 
-    <div class="policy-banner">
-      ⚠️ কোনো বাকি হবে না — ডেলিভারির সময় নগদ/অনলাইন পেমেন্ট বাধ্যতামূলক
-    </div>
+    <div class="policy-banner">⚠️ কোনো বাকি হবে না — ডেলিভারির সময় নগদ/অনলাইন পেমেন্ট বাধ্যতামূলক</div>
 
-    <!-- CUSTOMER VIEW -->
     <div id="customerView">
       <form id="orderForm">
         <div class="main-grid">
           <div class="panel">
             <h2>অর্ডার ফর্ম</h2>
-
-            <div class="field">
-              <label for="customerName">আপনার নাম *</label>
-              <input id="customerName" required />
-            </div>
-
-            <div class="field">
-              <label for="phone">মোবাইল নম্বর *</label>
-              <input id="phone" required />
-            </div>
-
-            <div class="field">
-              <label for="villageSelect">গ্রাম নির্বাচন করুন *</label>
-              <select id="villageSelect" required></select>
-            </div>
-
+            <div class="field"><label for="customerName">আপনার নাম *</label><input id="customerName" required /></div>
+            <div class="field"><label for="phone">মোবাইল নম্বর *</label><input id="phone" required /></div>
+            <div class="field"><label for="villageSelect">গ্রাম নির্বাচন করুন *</label><select id="villageSelect" required></select></div>
             <div class="village-summary">
               <div>নির্বাচিত গ্রাম ডেলিভারি অর্থাৎ: <span id="villageOut" class="village-bold">—</span></div>
               <div id="feeBadge" class="fee-pill">চার্জ: 0</div>
             </div>
-
-            <div class="field">
-              <label for="address">বাড়ি / ল্যান্ডমার্ক *</label>
-              <input id="address" required />
-            </div>
-
+            <div class="field"><label for="address">বাড়ি / ল্যান্ডমার্ক *</label><input id="address" required /></div>
             <div class="gps-row">
               <button type="button" id="gpsBtn" class="btn-gps">GPS লোকেশন যুক্ত করুন</button>
               <span id="gpsStatus" class="gps-status">GPS যুক্ত নয়</span>
             </div>
             <input type="hidden" id="gpsValue" />
-
-            <label class="check-row">
-              <input type="checkbox" id="urgentCheck" />
-              জরুরি / রাতের ডেলিভারি (অতিরিক্ত চার্জ প্রযোজ্য হতে পারে)
-            </label>
-
+            <label class="check-row"><input type="checkbox" id="urgentCheck" />জরুরি / রাতের ডেলিভারি (অতিরিক্ত চার্জ প্রযোজ্য হতে পারে)</label>
             <div class="hint">বাম পাশে গ্রাম সিলেক্ট করুন এবং ডান পাশের পণ্যের লিস্টে পণ্যের নাম, পরিমাণ ও একক লিখে পাঠান।</div>
           </div>
 
@@ -369,7 +145,6 @@
                 <button type="button" id="clearRowsBtn" class="btn-clear">খালি করুন</button>
               </div>
             </div>
-
             <div class="table-wrap">
               <table>
                 <thead>
@@ -384,28 +159,20 @@
                 <tbody id="itemsBody"></tbody>
               </table>
             </div>
-
-            <div class="actions">
-              <button type="submit" class="btn-submit">অর্ডার পাঠিয়ে দিন</button>
-            </div>
-
+            <div class="actions"><button type="submit" class="btn-submit">অর্ডার পাঠিয়ে দিন</button></div>
             <div id="statusMsg" class="status-msg"></div>
           </div>
         </div>
       </form>
     </div>
 
-    <!-- ADMIN VIEW (?admin=1) -->
     <div id="adminView" class="panel admin-panel">
       <div id="loginBox">
         <h2>অ্যাডমিন লগইন</h2>
-        <p class="muted">শুধুমাত্র অ্যাডমিনের জন্য — সব অর্ডার ও PNG রসিদ এখানে দেখা যাবে।</p>
         <div style="max-width:320px;">
           <label for="pinInput">PIN লিখুন</label>
           <input type="password" id="pinInput" />
-          <div style="margin-top:10px;">
-            <button type="button" id="loginBtn" class="btn-add">লগইন করুন</button>
-          </div>
+          <div style="margin-top:10px;"><button type="button" id="loginBtn" class="btn-add">লগইন করুন</button></div>
         </div>
       </div>
 
@@ -415,42 +182,22 @@
           <button type="button" class="tab-btn" data-tab="settingsTab">সেটিংস ও ক্লাউড</button>
           <button type="button" id="refreshBtn" class="btn-clear">রিফ্রেশ</button>
         </div>
-
-        <div id="inboxTab">
-          <div id="ordersList" class="muted">অর্ডার লোড হচ্ছে...</div>
-        </div>
-
+        <div id="inboxTab"><div id="ordersList" class="muted">অর্ডার লোড হচ্ছে...</div></div>
         <div id="settingsTab" style="display:none;">
-          <div class="field">
-            <label for="gasUrlInput">Google Apps Script Web App URL (AL_Delivery_Orders)</label>
-            <input id="gasUrlInput" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
+          <div class="field"><label for="gasUrlInput">Google Apps Script Web App URL</label><input id="gasUrlInput" /></div>
           <div class="grid-2">
-            <div class="field">
-              <label for="waNumberInput">WhatsApp নম্বর</label>
-              <input id="waNumberInput" />
-            </div>
-            <div class="field">
-              <label for="urgentFeeInput">জরুরি / রাতের অতিরিক্ত চার্জ (টাকা)</label>
-              <input type="number" id="urgentFeeInput" min="0" />
-            </div>
+            <div class="field"><label for="waNumberInput">WhatsApp নম্বর</label><input id="waNumberInput" /></div>
+            <div class="field"><label for="urgentFeeInput">জরুরি / রাতের অতিরিক্ত চার্জ</label><input type="number" id="urgentFeeInput" min="0" /></div>
           </div>
-          <div class="grid-2">
-            <div class="field">
-              <label for="pinSetInput">নতুন Admin PIN</label>
-              <input id="pinSetInput" />
-            </div>
-          </div>
+          <div class="grid-2"><div class="field"><label for="pinSetInput">নতুন Admin PIN</label><input id="pinSetInput" /></div></div>
           <div id="villageRatesBox" class="grid-2"></div>
-          <div class="row-actions">
-            <button type="button" id="saveSettingsBtn" class="btn-submit">সেটিংস সেভ করুন</button>
-          </div>
+          <div class="row-actions"><button type="button" id="saveSettingsBtn" class="btn-submit">সেটিংস সেভ করুন</button></div>
         </div>
       </div>
     </div>
   </div>
 
-  <canvas id="receiptCanvas" width="800" height="580" style="display:none;"></canvas>
+  <canvas id="receiptCanvas" width="860" height="620" style="display:none;"></canvas>
 
   <script>
     const DEFAULT_VILLAGES = [
@@ -462,44 +209,27 @@
       { name: "পাল্টি রাজাপুর", fee: 80 },
       { name: "গদানগর", fee: 80 }
     ];
-
     const SETTINGS_KEY = "al_delivery_settings_v3";
     const QUEUE_KEY = "al_delivery_temp_queue_v3";
 
     function loadSettings() {
       try {
         const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
-        return Object.assign({
-          gasUrl: "",
-          waNumber: "966578977909",
-          urgentFee: 0,
-          pin: "1234",
-          villages: DEFAULT_VILLAGES
-        }, saved || {});
+        return Object.assign({ gasUrl: "", waNumber: "966578977909", urgentFee: 0, pin: "1234", villages: DEFAULT_VILLAGES }, saved || {});
       } catch (e) {
-        return {
-          gasUrl: "",
-          waNumber: "966578977909",
-          urgentFee: 0,
-          pin: "1234",
-          villages: DEFAULT_VILLAGES
-        };
+        return { gasUrl: "", waNumber: "966578977909", urgentFee: 0, pin: "1234", villages: DEFAULT_VILLAGES };
       }
     }
 
     let settings = loadSettings();
-
     function syncTopContactLinks() {
       const cleanWa = String(settings.waNumber || "966578977909").replace(/[^0-9]/g, "");
       const waLink = document.getElementById("topWaChatLink");
-      if (waLink && cleanWa) {
-        waLink.href = "https://wa.me/" + cleanWa;
-      }
+      if (waLink && cleanWa) waLink.href = "https://wa.me/" + cleanWa;
     }
     syncTopContactLinks();
 
-    const isAdminMode = new URLSearchParams(location.search).get("admin") === "1";
-    if (isAdminMode) {
+    if (new URLSearchParams(location.search).get("admin") === "1") {
       document.getElementById("customerView").style.display = "none";
       document.getElementById("adminView").style.display = "block";
     }
@@ -519,35 +249,20 @@
         "<td><input type='number' class='item-qty' min='0' step='any' /></td>" +
         "<td><select class='item-unit'><option>কেজি</option><option>পিস</option><option>প্যাকেট</option><option>লিটার</option><option>বস্তা</option></select></td>" +
         "<td><button type='button' class='btn-del'>✕</button></td>";
-      tr.querySelector(".btn-del").addEventListener("click", function() {
-        tr.remove();
-        renumberRows();
-      });
+      tr.querySelector(".btn-del").addEventListener("click", function() { tr.remove(); renumberRows(); });
       return tr;
     }
-
     function renumberRows() {
-      Array.from(itemsBody.querySelectorAll("tr")).forEach(function(tr, i) {
-        tr.children[0].textContent = String(i + 1);
-      });
+      Array.from(itemsBody.querySelectorAll("tr")).forEach(function(tr, i) { tr.children[0].textContent = String(i + 1); });
     }
-
     function resetItemRows(count) {
       itemsBody.innerHTML = "";
-      for (let i = 1; i <= (count || 8); i++) {
-        itemsBody.appendChild(createRow(i));
-      }
+      for (let i = 1; i <= (count || 8); i++) itemsBody.appendChild(createRow(i));
     }
-
     resetItemRows(8);
 
-    document.getElementById("addRowBtn").addEventListener("click", function() {
-      itemsBody.appendChild(createRow(itemsBody.children.length + 1));
-    });
-
-    document.getElementById("clearRowsBtn").addEventListener("click", function() {
-      resetItemRows(8);
-    });
+    document.getElementById("addRowBtn").addEventListener("click", function() { itemsBody.appendChild(createRow(itemsBody.children.length + 1)); });
+    document.getElementById("clearRowsBtn").addEventListener("click", function() { resetItemRows(8); });
 
     function populateVillages() {
       villageSelect.innerHTML = '<option value="">-- গ্রাম বেছে নিন --</option>';
@@ -562,8 +277,7 @@
     }
 
     function calcFees() {
-      const idx = Number(villageSelect.value);
-      const v = settings.villages[idx];
+      const v = settings.villages[Number(villageSelect.value)];
       if (!v) {
         villageOut.textContent = "—";
         feeBadge.textContent = "চার্জ: 0";
@@ -576,30 +290,18 @@
       feeBadge.textContent = "চার্জ: " + totalFee;
       return { village: v.name, baseFee: baseFee, urgentFee: uFee, totalFee: totalFee };
     }
-
     populateVillages();
     villageSelect.addEventListener("change", calcFees);
     urgentCheck.addEventListener("change", calcFees);
 
     document.getElementById("gpsBtn").addEventListener("click", function() {
       const st = document.getElementById("gpsStatus");
-      if (!navigator.geolocation) {
-        st.textContent = "GPS সমর্থিত নয়";
-        return;
-      }
+      if (!navigator.geolocation) { st.textContent = "GPS সমর্থিত নয়"; return; }
       st.textContent = "লোকেশন নেওয়া হচ্ছে...";
-      navigator.geolocation.getCurrentPosition(
-        function(pos) {
-          const lat = pos.coords.latitude.toFixed(6);
-          const lon = pos.coords.longitude.toFixed(6);
-          const link = "https://maps.google.com/?q=" + lat + "," + lon;
-          document.getElementById("gpsValue").value = link;
-          st.textContent = "GPS যুক্ত হয়েছে";
-        },
-        function() {
-          st.textContent = "GPS অনুমতি পাওয়া যায়নি";
-        }
-      );
+      navigator.geolocation.getCurrentPosition(function(pos) {
+        document.getElementById("gpsValue").value = "https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+        st.textContent = "GPS যুক্ত হয়েছে";
+      }, function() { st.textContent = "GPS অনুমতি পাওয়া যায়নি"; });
     });
 
     function collectItemsText() {
@@ -608,9 +310,7 @@
         const name = tr.querySelector(".item-name").value.trim();
         const qty = tr.querySelector(".item-qty").value.trim();
         const unit = tr.querySelector(".item-unit").value;
-        if (name || qty) {
-          rows.push((name || "পণ্য") + " - " + (qty || "0") + " " + unit);
-        }
+        if (name || qty) rows.push((name || "পণ্য") + " - " + (qty || "0") + " " + unit);
       });
       return rows.join(", ");
     }
@@ -622,15 +322,10 @@
         timestamp: new Date().toISOString(),
         customerName: document.getElementById("customerName").value.trim(),
         phone: document.getElementById("phone").value.trim(),
-        village: fees.village,
-        baseFee: fees.baseFee,
-        urgentFee: fees.urgentFee,
-        totalFee: fees.totalFee,
+        village: fees.village, baseFee: fees.baseFee, urgentFee: fees.urgentFee, totalFee: fees.totalFee,
         address: document.getElementById("address").value.trim(),
         gps: document.getElementById("gpsValue").value.trim(),
-        items: collectItemsText(),
-        status: "নতুন",
-        paymentPolicy: "কোনো বাকি হবে না"
+        items: collectItemsText(), status: "নতুন", paymentPolicy: "কোনো বাকি হবে না"
       };
     }
 
@@ -640,33 +335,20 @@
     }
 
     async function sendOrderToCloud(order) {
-      if (!settings.gasUrl) {
-        throw new Error("Apps Script URL সেট করা নেই");
-      }
-      await fetch(settings.gasUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(order)
-      });
+      if (!settings.gasUrl) throw new Error("Apps Script URL সেট করা নেই");
+      await fetch(settings.gasUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(order) });
     }
-
     function queueTempOrder(order) {
       const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
       q.push(order);
       localStorage.setItem(QUEUE_KEY, JSON.stringify(q));
     }
-
     async function flushTempQueue() {
       if (!settings.gasUrl) return;
       const q = JSON.parse(localStorage.getItem(QUEUE_KEY) || "[]");
-      if (!q.length) return;
-      for (const item of q) {
-        await sendOrderToCloud(item);
-      }
+      for (const item of q) await sendOrderToCloud(item);
       localStorage.removeItem(QUEUE_KEY);
     }
-
     function resetCustomerForm() {
       document.getElementById("orderForm").reset();
       document.getElementById("gpsValue").value = "";
@@ -678,33 +360,26 @@
     document.getElementById("orderForm").addEventListener("submit", async function(e) {
       e.preventDefault();
       const order = buildOrderPayload();
-      if (!order.village || !order.items) {
-        showStatus("গ্রাম নির্বাচন করুন এবং অন্তত ১টি পণ্যের নাম/পরিমাণ লিখুন।", true);
-        return;
-      }
+      if (!order.village || !order.items) { showStatus("গ্রাম নির্বাচন করুন এবং অন্তত ১টি পণ্যের নাম/পরিমাণ লিখুন।", true); return; }
       try {
         await flushTempQueue();
         await sendOrderToCloud(order);
         resetCustomerForm();
-        showStatus("ধন্যবাদ! আপনার অর্ডার (" + order.orderId + ") পাঠানো হয়েছে। (কোনো বাকি হবে না)", false);
+        showStatus("ধন্যবাদ! আপনার অর্ডার (" + order.orderId + ") পাঠানো হয়েছে।", false);
       } catch (err) {
         queueTempOrder(order);
         resetCustomerForm();
-        showStatus("নেটওয়ার্ক সমস্যার কারণে অর্ডারটি অস্থায়ীভাবে রাখা হয়েছে; সংযোগ ফিরলে পাঠানো হবে।", true);
+        showStatus("নেটওয়ার্ক সমস্যার কারণে অর্ডারটি অস্থায়ীভাবে রাখা হয়েছে।", true);
       }
     });
 
-    // Admin logic
     document.getElementById("loginBtn").addEventListener("click", function() {
-      const pin = document.getElementById("pinInput").value.trim();
-      if (pin === settings.pin) {
+      if (document.getElementById("pinInput").value.trim() === settings.pin) {
         document.getElementById("loginBox").style.display = "none";
         document.getElementById("dashboardBox").style.display = "block";
         renderSettingsForm();
         loadOrders();
-      } else {
-        alert("ভুল PIN!");
-      }
+      } else alert("ভুল PIN!");
     });
 
     document.querySelectorAll(".tab-btn[data-tab]").forEach(function(btn) {
@@ -737,8 +412,7 @@
       settings.urgentFee = Number(document.getElementById("urgentFeeInput").value || 0);
       settings.pin = document.getElementById("pinSetInput").value.trim() || "1234";
       document.querySelectorAll("#villageRatesBox input[data-vidx]").forEach(function(inp) {
-        const idx = Number(inp.dataset.vidx);
-        settings.villages[idx].fee = Number(inp.value || 0);
+        settings.villages[Number(inp.dataset.vidx)].fee = Number(inp.value || 0);
       });
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
       syncTopContactLinks();
@@ -747,30 +421,20 @@
     });
 
     let currentOrders = [];
-
     async function loadOrders() {
       const list = document.getElementById("ordersList");
-      if (!settings.gasUrl) {
-        list.innerHTML = "আগে «সেটিংস ও ক্লাউড» ট্যাবে Google Apps Script Web App URL বসিয়ে সেভ করুন।";
-        return;
-      }
+      if (!settings.gasUrl) { list.innerHTML = "আগে সেটিংস ট্যাবে URL বসান।"; return; }
       list.textContent = "লোড হচ্ছে...";
       try {
-        const res = await fetch(settings.gasUrl);
-        const data = await res.json();
+        const data = await (await fetch(settings.gasUrl)).json();
         currentOrders = data.orders || [];
         renderOrders();
-      } catch (e) {
-        list.innerHTML = "অর্ডার লোড করা যায়নি। Apps Script Deployment-এ Anyone অ্যাক্সেস আছে কি না চেক করুন।";
-      }
+      } catch (e) { list.innerHTML = "অর্ডার লোড করা যায়নি।"; }
     }
 
     function renderOrders() {
       const list = document.getElementById("ordersList");
-      if (!currentOrders.length) {
-        list.innerHTML = "কোনো অর্ডার নেই।";
-        return;
-      }
+      if (!currentOrders.length) { list.innerHTML = "কোনো অর্ডার নেই।"; return; }
       list.innerHTML = "";
       currentOrders.forEach(function(o) {
         const card = document.createElement("div");
@@ -790,49 +454,97 @@
     window.downloadReceipt = function(orderId) {
       const o = currentOrders.find(function(x) { return x.orderId === orderId; });
       if (!o) return;
+
+      const parsedItems = String(o.items || "")
+        .split(",")
+        .map(function(p) { return p.trim(); })
+        .filter(Boolean)
+        .map(function(part, idx) {
+          const dashIdx = part.lastIndexOf(" - ");
+          let name = part, qty = "-", unit = "-";
+          if (dashIdx !== -1) {
+            name = part.slice(0, dashIdx).trim() || "পণ্য";
+            const rest = part.slice(dashIdx + 3).trim().split(/\s+/);
+            qty = rest[0] || "-";
+            unit = rest.slice(1).join(" ") || "-";
+          }
+          return { no: idx + 1, name: name, qty: qty, unit: unit };
+        });
+
+      const rowHeight = 42, tableTop = 365, tableHeaderH = 44;
+      const rowsToDraw = parsedItems.length ? parsedItems : [{ no: 1, name: o.items || "-", qty: "-", unit: "-" }];
       const canvas = document.getElementById("receiptCanvas");
+      canvas.width = 860;
+      canvas.height = tableTop + tableHeaderH + rowsToDraw.length * rowHeight + 110;
+
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = "#07140e";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+
       ctx.fillStyle = "#0b3b28";
-      ctx.fillRect(0, 0, canvas.width, 86);
+      ctx.fillRect(24, 24, canvas.width - 48, 78);
+      ctx.strokeStyle = "#eab308";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 24, canvas.width - 48, 78);
+
       ctx.fillStyle = "#fef08a";
       ctx.font = "bold 28px sans-serif";
-      ctx.fillText("আব্দুল লতিফ ডেলিভারি সার্ভিস — রসিদ", 28, 52);
+      ctx.fillText("আব্দুল লতিফ ডেলিভারি সার্ভিস — রসিদ", 44, 72);
 
       ctx.fillStyle = "#e8f5ee";
       ctx.font = "20px sans-serif";
-      const lines = [
-        "অর্ডার ID: " + o.orderId,
-        "তারিখ/সময়: " + o.timestamp,
-        "কাস্টমার: " + o.customerName + " (" + o.phone + ")",
-        "গ্রাম: " + o.village + " | ডেলিভারি চার্জ: " + o.totalFee + " টাকা",
-        "ঠিকানা: " + o.address,
-        o.gps ? "GPS: " + o.gps : "",
-        "পণ্য: " + o.items,
-        "নীতিমালা: " + (o.paymentPolicy || "কোনো বাকি হবে না")
-      ].filter(Boolean);
+      ctx.fillText("অর্ডার ID: " + (o.orderId || "-"), 36, 142);
+      ctx.fillText("তারিখ/সময়: " + (o.timestamp || "-"), 36, 178);
+      ctx.fillText("কাস্টমার: " + (o.customerName || "-") + " | ফোন: " + (o.phone || "-"), 36, 214);
+      ctx.fillText("গ্রাম: " + (o.village || "-") + " | চার্জ: " + (o.totalFee ?? 0) + " টাকা", 36, 250);
+      ctx.fillText("ঠিকানা: " + (o.address || "-"), 36, 286);
+      if (o.gps) { ctx.fillStyle = "#86efac"; ctx.fillText("GPS: " + o.gps, 36, 322); }
 
-      let y = 140;
-      for (const line of lines) {
-        ctx.fillText(line.slice(0, 70), 28, y);
-        y += 44;
-      }
+      const x0 = 36, colW = [64, 414, 130, 170];
+      const totalW = colW.reduce(function(a, b) { return a + b; }, 0);
+      ctx.fillStyle = "#113827";
+      ctx.fillRect(x0, tableTop, totalW, tableHeaderH);
+
+      const headers = ["#", "পণ্যের নাম", "পরিমাণ", "একক"];
+      ctx.fillStyle = "#fef08a";
+      ctx.font = "bold 19px sans-serif";
+      let cx = x0;
+      headers.forEach(function(h, i) {
+        ctx.strokeStyle = "#2f6f4e"; ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx, tableTop, colW[i], tableHeaderH);
+        ctx.fillText(h, cx + 12, tableTop + 29);
+        cx += colW[i];
+      });
+
+      ctx.font = "19px sans-serif";
+      rowsToDraw.forEach(function(item, idx) {
+        const ry = tableTop + tableHeaderH + idx * rowHeight;
+        ctx.fillStyle = idx % 2 === 0 ? "#0a1d14" : "#06120c";
+        ctx.fillRect(x0, ry, totalW, rowHeight);
+        const vals = [String(item.no), item.name, String(item.qty), item.unit];
+        let x = x0;
+        vals.forEach(function(val, i) {
+          ctx.strokeStyle = "#1f4d36"; ctx.lineWidth = 1;
+          ctx.strokeRect(x, ry, colW[i], rowHeight);
+          ctx.fillStyle = i === 0 ? "#fef08a" : "#e8f5ee";
+          ctx.fillText(String(val).slice(0, i === 1 ? 34 : 14), x + 12, ry + 28);
+          x += colW[i];
+        });
+      });
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 20px sans-serif";
+      ctx.fillText("নীতিমালা: " + (o.paymentPolicy || "কোনো বাকি হবে না"), 36, tableTop + tableHeaderH + rowsToDraw.length * rowHeight + 46);
 
       const link = document.createElement("a");
-      link.download = o.orderId + ".png";
+      link.download = (o.orderId || "receipt") + ".png";
       link.href = canvas.toDataURL("image/png");
       link.click();
     };
 
     window.deleteOrder = async function(orderId) {
       if (!settings.gasUrl) return;
-      await fetch(settings.gasUrl, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "delete", orderId: orderId })
-      });
+      await fetch(settings.gasUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "delete", orderId: orderId }) });
       currentOrders = currentOrders.filter(function(x) { return x.orderId !== orderId; });
       renderOrders();
     };
