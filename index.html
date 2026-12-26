@@ -300,6 +300,7 @@
     .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+    a.map-link { color: #4ade80; font-weight: 700; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -362,7 +363,7 @@
               জরুরি / রাতের ডেলিভারি (অতিরিক্ত চার্জ প্রযোজ্য হতে পারে)
             </label>
 
-            <div class="hint">বাম পাশে গ্রাম সিলেক্ট করুন এবং ডান পাশের পণ্যের লিস্টে পণ্যের নাম, পরিমাণ ও একক লিখে পাঠান।</div>
+            <div class="hint">গ্রাম সিলেক্ট করুন এবং পণ্যের লিস্টে পণ্যের নাম, পরিমাণ ও একক লিখে পাঠান।</div>
           </div>
 
           <div class="panel">
@@ -454,7 +455,7 @@
     </div>
   </div>
 
-  <canvas id="receiptCanvas" width="800" height="680" style="display:none;"></canvas>
+  <canvas id="receiptCanvas" width="840" height="920" style="display:none;"></canvas>
 
   <script>
     const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbwzaPYxfGqADVDJMFQ8Ebh_mcPgK1h6LYTSU58d4jQwy9ws4o5TkrKkzhTpQfULw4ef9Q/exec";
@@ -602,6 +603,7 @@
 
     document.getElementById("gpsBtn").addEventListener("click", function() {
       const st = document.getElementById("gpsStatus");
+      const inp = document.getElementById("gpsValue");
       if (!navigator.geolocation) {
         st.textContent = "GPS সমর্থিত নয়";
         return;
@@ -611,12 +613,16 @@
         function(pos) {
           const lat = pos.coords.latitude.toFixed(6);
           const lon = pos.coords.longitude.toFixed(6);
-          document.getElementById("gpsValue").value = "https://maps.google.com/?q=" + lat + "," + lon;
-          st.textContent = "GPS যুক্ত হয়েছে";
+          inp.value = "https://maps.google.com/?q=" + lat + "," + lon;
+          st.textContent = "GPS যুক্ত হয়েছে (" + lat + ", " + lon + ")";
         },
-        function() {
-          st.textContent = "GPS অনুমতি পাওয়া যায়নি";
-        }
+        function(err) {
+          if (err.code === 1) st.textContent = "ব্রাউজারে লোকেশন অনুমতি Allow করুন";
+          else if (err.code === 2) st.textContent = "GPS সিগন্যাল পাওয়া যায়নি";
+          else if (err.code === 3) st.textContent = "সময় শেষ, আবার চেষ্টা করুন";
+          else st.textContent = "GPS যুক্ত করা যায়নি";
+        },
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
       );
     });
 
@@ -813,9 +819,12 @@
       currentOrders.forEach(function(o) {
         const card = document.createElement("div");
         card.className = "order-card";
+        const gpsHtml = o.gps
+          ? " | <a class='map-link' href='" + escapeHtml(o.gps) + "' target='_blank' rel='noopener'>GPS ম্যাপ</a>"
+          : "";
         card.innerHTML =
           "<div class='order-top'><span>" + escapeHtml(o.orderId) + " — " + escapeHtml(o.customerName) + " (" + escapeHtml(o.village) + ")</span><span>চার্জ: " + escapeHtml(o.totalFee) + " টাকা | " + escapeHtml(o.status) + "</span></div>" +
-          "<div class='muted'>ফোন: " + escapeHtml(o.phone) + " | ঠিকানা: " + escapeHtml(o.address) + "</div>" +
+          "<div class='muted'>ফোন: " + escapeHtml(o.phone) + " | ঠিকানা: " + escapeHtml(o.address) + gpsHtml + "</div>" +
           "<div style='margin-top:6px;'>পণ্য: " + escapeHtml(o.items) + "</div>" +
           "<div class='row-actions'>" +
             "<button type='button' class='btn-add' data-dl='" + escapeHtml(o.orderId) + "'>PNG রসিদ ডাউনলোড</button>" +
@@ -832,61 +841,88 @@
       });
     }
 
-    function wrapText(ctx, text, maxWidth) {
-      const words = String(text || "").split(" ");
-      const lines = [];
-      let line = "";
-      for (const word of words) {
-        const test = line ? line + " " + word : word;
-        if (ctx.measureText(test).width > maxWidth && line) {
-          lines.push(line);
-          line = word;
-        } else {
-          line = test;
-        }
-      }
-      if (line) lines.push(line);
-      return lines;
+    function parseItemsColumns(itemsText) {
+      const raw = String(itemsText || "").trim();
+      if (!raw) return [];
+      return raw.split(",").map(function(part, i) {
+        const piece = part.trim();
+        const dashSplit = piece.split(" - ");
+        const name = (dashSplit[0] || piece || "পণ্য").trim();
+        const qtyAndUnit = (dashSplit[1] || "").trim();
+        const parts = qtyAndUnit.split(/\s+/);
+        const qty = parts.shift() || "—";
+        const unit = parts.join(" ") || "—";
+        return { no: String(i + 1), name: name, qty: qty, unit: unit };
+      });
     }
 
     window.downloadReceipt = function(orderId) {
       const o = currentOrders.find(function(x) { return x.orderId === orderId; });
       if (!o) return;
+
+      const rows = parseItemsColumns(o.items);
+      const rowH = 42;
+      const colWidths = [60, 420, 140, 140];
+      const tableW = colWidths.reduce(function(a, b) { return a + b; }, 0);
+      const startX = 20;
+
       const canvas = document.getElementById("receiptCanvas");
+      canvas.width = tableW + startX * 2;
+      canvas.height = 380 + Math.max(1, rows.length) * rowH + rowH;
       const ctx = canvas.getContext("2d");
+
       ctx.fillStyle = "#07140e";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
+
       ctx.fillStyle = "#0b3b28";
-      ctx.fillRect(0, 0, canvas.width, 86);
+      ctx.fillRect(0, 0, canvas.width, 76);
       ctx.fillStyle = "#fef08a";
-      ctx.font = "bold 26px sans-serif";
-      ctx.fillText("আব্দুল লতিফ ডেলিভারি সার্ভিস — রসিদ", 28, 52);
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("আব্দুল লতিফ ডেলিভারি সার্ভিস — " + (o.orderId || ""), startX, 46);
 
       ctx.fillStyle = "#e8f5ee";
-      ctx.font = "20px sans-serif";
-      const rawLines = [
-        "অর্ডার ID: " + o.orderId,
-        "তারিখ/সময়: " + o.timestamp,
-        "কাস্টমার: " + o.customerName + " (" + o.phone + ")",
-        "গ্রাম: " + o.village + " | ডেলিভারি চার্জ: " + o.totalFee + " টাকা",
-        "ঠিকানা: " + o.address,
-        o.gps ? "GPS: " + o.gps : "",
-        "পণ্য: " + o.items,
-        "নীতিমালা: " + (o.paymentPolicy || "কোনো বাকি হবে না")
-      ].filter(Boolean);
-
-      let y = 136;
-      for (const raw of rawLines) {
-        const wrapped = wrapText(ctx, raw, canvas.width - 56);
-        for (const l of wrapped) {
-          if (y > canvas.height - 24) break;
-          ctx.fillText(l, 28, y);
-          y += 38;
-        }
+      ctx.font = "18px sans-serif";
+      ctx.fillText("কাস্টমার: " + (o.customerName || "") + " (" + (o.phone || "") + ")", startX, 115);
+      ctx.fillText("গ্রাম: " + (o.village || "") + " | চার্জ: " + (o.totalFee || 0) + " টাকা", startX, 148);
+      ctx.fillText("ঠিকানা: " + (o.address || ""), startX, 181);
+      if (o.gps) {
+        ctx.fillText("GPS: " + o.gps, startX, 214);
       }
 
+      let y = 248;
+      const headers = ["#", "পণ্যের নাম", "পরিমাণ", "একক"];
+      let x = startX;
+      headers.forEach(function(h, idx) {
+        ctx.fillStyle = "#113827";
+        ctx.fillRect(x, y, colWidths[idx], rowH);
+        ctx.strokeStyle = "#2f6f4e";
+        ctx.strokeRect(x, y, colWidths[idx], rowH);
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "bold 17px sans-serif";
+        ctx.fillText(h, x + 10, y + 27);
+        x += colWidths[idx];
+      });
+      y += rowH;
+
+      const listToDraw = rows.length ? rows : [{ no: "—", name: "কোনো পণ্য নেই", qty: "—", unit: "—" }];
+      listToDraw.forEach(function(r, rIdx) {
+        x = startX;
+        const cells = [r.no, r.name, r.qty, r.unit];
+        cells.forEach(function(val, cIdx) {
+          ctx.fillStyle = rIdx % 2 === 0 ? "#06120c" : "#0b1f16";
+          ctx.fillRect(x, y, colWidths[cIdx], rowH);
+          ctx.strokeStyle = "#1f4d36";
+          ctx.strokeRect(x, y, colWidths[cIdx], rowH);
+          ctx.fillStyle = "#f0fdf4";
+          ctx.font = "17px sans-serif";
+          ctx.fillText(String(val), x + 10, y + 27);
+          x += colWidths[cIdx];
+        });
+        y += rowH;
+      });
+
       const link = document.createElement("a");
-      link.download = o.orderId + ".png";
+      link.download = (o.orderId || "receipt") + ".png";
       link.href = canvas.toDataURL("image/png");
       link.click();
     };
